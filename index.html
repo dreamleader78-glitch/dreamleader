@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script>
+    // 🔽 여기에 실제 스토어 링크만 바꾸세요
+    const ANDROID_URL = "https://play.google.com/store/apps/details?id=com.vitaminshop.byapps&pcampaignid=web_share";
+    const IOS_URL = "https://apps.apple.com/kr/app/비타민샵/id1499441734";
+    const DESKTOP_URL = "https://play.google.com/store/apps/details?id=com.vitaminshop.byapps&pcampaignid=web_share"; // PC 접속 시 (선택)
+
+    (function () {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+
+      // iOS
+      if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+        window.location.replace(IOS_URL);
+        return;
+      }
+
+      // Android
+      if (/android/i.test(ua)) {
+        window.location.replace(ANDROID_URL);
+        return;
+      }
+
+      // Desktop or 기타
+      window.location.replace(DESKTOP_URL);
+    })();
+  </script>
+</head>
+<body>
+</body>
+</html>
